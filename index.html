@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GlobalPay — 更快、更省的国际汇款</title>
+    <meta name="description" content="一个模仿 Wise 风格的演示站点：低费用、快速透明的国际转账与多币种账户。" />
+    <link rel="preload" href="./styles.css" as="style" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand" aria-label="GlobalPay Home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="10" fill="#0D2433" />
+            <path d="M16 25c8-8 16-8 16-8l-8 8 8 8s-8 0-16-8z" fill="#00C2A8"/>
+          </svg>
+          <span class="brand-text">GlobalPay</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+          <ul class="nav-list" id="navList">
+            <li><a href="#features">功能</a></li>
+            <li><a href="#pricing">费用</a></li>
+            <li><a href="#trust">信任与安全</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </nav>
+        <div class="auth-actions">
+          <a class="btn btn-ghost" href="#">登录</a>
+          <a class="btn btn-primary" href="#">免费注册</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>快速、透明的国际转账</h1>
+            <p class="subtitle">真实汇率、低费用，向全球超过 70 个国家汇款。</p>
+            <ul class="hero-highlights">
+              <li>真实中间价汇率</li>
+              <li>费用透明可见</li>
+              <li>几分钟内到账（多数情况）</li>
+            </ul>
+          </div>
+          <div class="hero-calculator" aria-label="转账计算器">
+            <form id="fxForm" class="fx-form" autocomplete="off">
+              <div class="field-group">
+                <label for="sendAmount">你汇出</label>
+                <div class="input-with-suffix">
+                  <input id="sendAmount" name="sendAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1000" required />
+                  <select id="fromCurrency" name="fromCurrency" aria-label="来源货币">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="CNY">CNY</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="toCurrency">收款币种</label>
+                <div class="input-with-suffix">
+                  <input id="receiveAmount" name="receiveAmount" type="text" placeholder="自动计算" readonly />
+                  <select id="toCurrency" name="toCurrency" aria-label="目标货币">
+                    <option value="EUR">EUR</option>
+                    <option value="USD">USD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="CNY">CNY</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fx-summary" id="fxSummary">
+                <div class="row"><span>汇率</span><strong id="rateText">—</strong></div>
+                <div class="row"><span>费用</span><strong id="feeText">—</strong></div>
+                <div class="row total"><span>对方实际到账</span><strong id="totalText">—</strong></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">现在转账</button>
+              <p class="disclaimer">演示用途：费率为模拟数据，非真实报价。</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="container">
+          <h2>透明、快速、经济</h2>
+          <div class="card-grid">
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9z" stroke="#0D2433" stroke-width="1.5"/>
+                  <path d="M9 21V9h6v12" stroke="#00C2A8" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>超低费用</h3>
+              <p>费用结构一目了然，实时展示费用与到账金额。</p>
+            </article>
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 12h10M7 12l3-3m-3 3l3 3" stroke="#0D2433" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 3a9 9 0 1 1 0 18" stroke="#00C2A8" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>更快到账</h3>
+              <p>多数转账几分钟内完成，支持周末与节假日处理。</p>
+            </article>
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="14" rx="3" stroke="#0D2433" stroke-width="1.5"/>
+                  <path d="M3 10h18" stroke="#00C2A8" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>多币种账户</h3>
+              <p>一个账户收付多种货币，支持本地账号信息与卡片。</p>
+            </article>
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3v18M3 12h18" stroke="#0D2433" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="9" stroke="#00C2A8" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>覆盖全球</h3>
+              <p>覆盖 70+ 国家与地区，支持主流货币与本地支付网络。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <div class="container">
+          <h2>费用如何计算？</h2>
+          <div class="pricing-grid">
+            <div class="pricing-item">
+              <h4>固定费用</h4>
+              <p>每笔转账收取少量固定费用，用于网络与处理成本。</p>
+            </div>
+            <div class="pricing-item">
+              <h4>百分比费用</h4>
+              <p>按金额收取低比例费用，不随渠道而“隐藏”。</p>
+            </div>
+            <div class="pricing-item">
+              <h4>真实汇率</h4>
+              <p>采用市场中间价，不加点，不“到手再说”。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trust" class="trust">
+        <div class="container trust-inner">
+          <div>
+            <h2>深受全球用户信赖</h2>
+            <p class="subtitle">数百万个人与企业正在使用 GlobalPay 进行跨境收付。</p>
+            <ul class="trust-metrics">
+              <li><strong>16M+</strong><span>注册用户</span></li>
+              <li><strong>175+</strong><span>国家/地区</span></li>
+              <li><strong>4.8/5</strong><span>用户评分</span></li>
+            </ul>
+          </div>
+          <div class="logos">
+            <div class="logo-skeleton" aria-hidden="true"></div>
+            <div class="logo-skeleton" aria-hidden="true"></div>
+            <div class="logo-skeleton" aria-hidden="true"></div>
+            <div class="logo-skeleton" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <div class="container">
+          <h2>常见问题</h2>
+          <details>
+            <summary>多久可以到账？</summary>
+            <p>大多数币种在几分钟内完成。具体时效视收款银行与地区而定。</p>
+          </details>
+          <details>
+            <summary>手续费是多少？</summary>
+            <p>由固定费用和按比例费用构成，计算器将实时展示。</p>
+          </details>
+          <details>
+            <summary>是否提供企业账户？</summary>
+            <p>支持。企业用户可开立多币种账户并批量付款。</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="10" fill="#0D2433" />
+            <path d="M16 25c8-8 16-8 16-8l-8 8 8 8s-8 0-16-8z" fill="#00C2A8"/>
+          </svg>
+          <span class="brand-text">GlobalPay</span>
+        </div>
+        <small>© <span id="year"></span> GlobalPay · 本站仅为演示页面</small>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
+

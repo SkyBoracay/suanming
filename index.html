@@ -38,8 +38,8 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1>快速、透明的国际转账</h1>
-            <p class="subtitle">真实汇率、低费用，向全球超过 70 个国家汇款。</p>
+            <h1>用更公平的方式汇款</h1>
+            <p class="subtitle">真实中间价汇率 · 低费用 · 速度更快</p>
             <ul class="hero-highlights">
               <li>真实中间价汇率</li>
               <li>费用透明可见</li>
@@ -47,10 +47,14 @@
             </ul>
           </div>
           <div class="hero-calculator" aria-label="转账计算器">
+            <div class="calc-tabs" role="tablist">
+              <button role="tab" aria-selected="true" class="tab active" data-tab="send">国际转账</button>
+              <button role="tab" aria-selected="false" class="tab" data-tab="account">账户与卡片</button>
+            </div>
             <form id="fxForm" class="fx-form" autocomplete="off">
               <div class="field-group">
                 <label for="sendAmount">你汇出</label>
-                <div class="input-with-suffix">
+                <div class="input-with-suffix input-unified">
                   <input id="sendAmount" name="sendAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1000" required />
                   <select id="fromCurrency" name="fromCurrency" aria-label="来源货币">
                     <option value="USD">USD</option>
@@ -62,7 +66,7 @@
               </div>
               <div class="field-group">
                 <label for="toCurrency">收款币种</label>
-                <div class="input-with-suffix">
+                <div class="input-with-suffix input-unified">
                   <input id="receiveAmount" name="receiveAmount" type="text" placeholder="自动计算" readonly />
                   <select id="toCurrency" name="toCurrency" aria-label="目标货币">
                     <option value="EUR">EUR</option>

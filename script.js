@@ -21,6 +21,7 @@
   const feeText = $('#feeText');
   const totalText = $('#totalText');
   const fxForm = $('#fxForm');
+  const tabs = document.querySelectorAll('.calc-tabs .tab');
 
   const mockMidRates = {
     USD: { EUR: 0.92, GBP: 0.78, CNY: 7.10, USD: 1 },
@@ -86,6 +87,16 @@
       e.preventDefault();
       updateQuote();
       alert('此为演示站点，未连接真实支付。');
+    });
+  }
+
+  if (tabs && tabs.length) {
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      });
     });
   }
 
